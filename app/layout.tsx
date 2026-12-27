@@ -42,8 +42,11 @@ export const metadata: Metadata = {
         card: 'summary',
     },
     icons: {
-        icon: '/logo.svg?v=3',
-        apple: '/logo.svg?v=3',
+        icon: [
+            { url: '/favicon.ico?v=4', sizes: '48x48' },
+            { url: '/logo.svg?v=4', type: 'image/svg+xml' },
+        ],
+        apple: '/apple-icon.png?v=4',
     },
 };
 
