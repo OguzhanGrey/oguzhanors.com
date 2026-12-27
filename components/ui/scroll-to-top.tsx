@@ -19,7 +19,7 @@ export function ScrollToTop() {
             onClick={() => window.scrollTo({ top: 0 })}
             aria-label="Scroll to top"
             className={cn(
-                "fixed bottom-5 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-background text-white transition-[opacity,visibility] duration-200 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                "max-md:hidden fixed bottom-5 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-background text-white transition-[opacity,visibility] duration-200 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                 visible ? "visible opacity-100" : "invisible opacity-0"
             )}
         >

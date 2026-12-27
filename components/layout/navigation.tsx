@@ -18,17 +18,23 @@ export function Navigation() {
     const [isScrolled, setIsScrolled] = React.useState(false);
 
     React.useEffect(() => {
-        const handleScroll = () => setIsScrolled(window.scrollY > 10);
+        const handleScroll = () => {
+            // Over the flight scene the bar stays clear; it turns solid once the scene has passed.
+            // Without the animation the text scrolls under the bar, so it is solid straight away.
+            const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const stage = still ? null : document.querySelector("[data-stage]");
+            setIsScrolled(stage ? stage.getBoundingClientRect().bottom < 200 : window.scrollY > 10);
+        };
         handleScroll();
         window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+    }, [pathname]);
 
     return (
         <header
             className={cn(
-                "fixed inset-x-0 top-0 z-50 border-b bg-background py-3 transition-colors duration-300",
-                isScrolled ? "border-white/10" : "border-transparent"
+                "fixed inset-x-0 top-0 z-50 border-b py-3 transition-colors duration-300",
+                isScrolled ? "border-white/10 bg-background" : "border-transparent"
             )}
         >
             <Container>

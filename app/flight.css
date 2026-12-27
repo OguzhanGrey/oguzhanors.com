@@ -1,0 +1,94 @@
+/* Home page flight. One unit, --r, is the rocket's height; every sprite is sized from it. */
+.flight { --r: 60svh; --x: 74%; --base: 9svh; position: relative; background: #2b3e5b; }
+.flight-view { position: relative; min-height: 100svh; overflow: hidden; }
+.fl-scene { position: absolute; inset: 0; height: 100svh; }
+.fl-scene img, .landing img { max-width: none; }
+
+.fl-photo { position: absolute; inset: 0; }
+.fl-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.fl-field img { position: absolute; bottom: 0; left: 50%; width: max(100vw, 177.8svh); height: auto; transform: translateX(-50%); }
+.fl-high { height: 114%; opacity: 0; transform-origin: 50% 70%; }
+
+.fl-rocket, .fl-rail, .fl-smoke, .fl-dust { position: absolute; left: var(--x); }
+.fl-rocket { bottom: var(--base); height: var(--r); width: calc(var(--r) * .26); margin-left: calc(var(--r) * -.13); }
+.fl-rocket > img { position: relative; width: 100%; height: 100%; }
+.fl-rail { bottom: calc(var(--base) - var(--r) * .084); height: calc(var(--r) * 1.294); width: calc(var(--r) * .647); margin-left: calc(var(--r) * -.3235); }
+.fl-flame { position: absolute; left: 50%; top: 95.5%; height: calc(var(--r) * .5); width: calc(var(--r) * .1333); margin-left: calc(var(--r) * -.0667); transform-origin: 50% 0; opacity: 0; }
+.fl-flame img { width: 100%; height: 100%; transform-origin: 50% 0; }
+.fl-smoke { top: calc(100svh - var(--base) + var(--r) * .02); height: 95svh; width: 30svh; margin-left: -15svh; transform-origin: 50% 0; opacity: 0; }
+.fl-dust { bottom: calc(var(--base) - var(--r) * .1); width: calc(var(--r) * 1.5); height: calc(var(--r) * .525); margin-left: calc(var(--r) * -.75); transform-origin: 50% 100%; opacity: 0; }
+
+
+.fl-night { position: absolute; inset: 0; background: hsl(var(--background)); opacity: 0; }
+
+.fl-dots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Canopy and body share one point, the knot where the lines meet. */
+.fl-chute { --u: calc(var(--r) * .29); position: absolute; left: var(--x); top: 55svh; pointer-events: none; opacity: 0; }
+.fl-canopy, .fl-body { position: absolute; }
+.fl-canopy { height: calc(var(--u) * 2.8); width: calc(var(--u) * 2.2615); left: calc(var(--u) * -1.1308); top: calc(var(--u) * -2.6); transform-origin: 50% 92.9%; }
+.fl-body { height: calc(var(--u) * 2.2); width: calc(var(--u) * .836); left: calc(var(--u) * -.418); top: calc(var(--u) * -.1); transform-origin: 50% 4.5%; }
+
+.fl-shade { position: absolute; inset: auto 0 0; height: 30svh; background: linear-gradient(to top, hsl(var(--background)), transparent); }
+
+.fl-hero { position: relative; display: flex; align-items: center; min-height: 100svh; padding: 5.5rem 0 2rem; }
+.fl-name { font-size: clamp(3rem, 7.6vw, 7.25rem); line-height: .95; font-weight: 800; font-stretch: 125%; letter-spacing: -.035em; color: #fff; }
+.fl-text { margin-top: 1.1rem; max-width: 26rem; font-size: 1.2rem; line-height: 1.55; color: rgb(255 255 255 / .9); text-wrap: pretty; }
+.fl-link { display: inline-block; padding: .75rem 0; font-size: .9rem; color: rgb(255 255 255 / .85); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgb(255 255 255 / .35); }
+.fl-link:hover { color: #fff; text-decoration-color: currentColor; }
+
+.landing { --r: 46svh; --x: 76%; position: relative; min-height: 100svh; overflow-x: clip; display: flex; align-items: flex-end; }
+.landing .fl-photo { -webkit-mask-image: linear-gradient(transparent, #000 32%); mask-image: linear-gradient(transparent, #000 32%); }
+.landing .fl-photo img { object-position: 60% 100%; }
+.landing .fl-chute { opacity: 1; top: auto; bottom: calc(5svh + var(--u) * 1.98); transform-origin: 0 -20svh; }
+.landing-shade { position: absolute; inset: auto 0 0; width: 62%; height: 75%; background: radial-gradient(120% 100% at 0 100%, hsl(var(--background) / .85), transparent 75%); }
+.landing-text { position: relative; padding-bottom: 2.5rem; color: rgb(255 255 255 / .85); }
+.landing-text a { display: inline-block; padding: .6rem 0; }
+.landing-text a:hover { color: #fff; }
+.landing-text .landing-mail { margin-top: .75rem; font-size: clamp(1.25rem, 2.6vw, 2.1rem); font-weight: 600; color: hsl(var(--accent)); overflow-wrap: anywhere; }
+.landing-sign { margin-top: 3.5rem; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .9rem; }
+
+@media (max-aspect-ratio: 1/1) {
+  .fl-field img { width: max(100vw, 56.3svh); }
+}
+@media (max-width: 1023px) {
+  .flight { --r: 31svh; --x: 70%; --base: 4svh; }
+  .fl-hero { align-items: flex-start; }
+  .fl-chute { --u: calc(var(--r) * .36); top: 37svh; }
+  .fl-shade { height: 62svh; }
+  .landing { --r: 40svh; --x: 66%; min-height: 118svh; }
+  .landing .fl-chute { --u: calc(var(--r) * .3); bottom: calc(33svh + var(--u) * 1.98); }
+  .landing-shade { width: 100%; height: 75%; background: linear-gradient(to top, hsl(var(--background) / .92) 35%, transparent); }
+}
+
+@media (max-width: 639px) and (max-height: 740px) {
+  .flight { --r: 25svh; --x: 79%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flight { height: 420svh; }
+  .flight-view { position: sticky; top: 0; height: 100svh; }
+  .fl-captions li { position: absolute; inset: 0; visibility: hidden; opacity: 0; }
+  .fl-copy { position: absolute; left: max(1rem, calc((100vw - 80rem) / 2 + 3rem)); top: 34svh; }
+  .fl-flame img { animation: burn .11s steps(2, jump-none) infinite alternate; }
+  @media (max-width: 1023px) {
+    .flight { height: 390svh; }
+    .fl-copy { left: 1rem; right: 1rem; top: 60svh; }
+  }
+
+  /* Ordinary sections: rules draw in, titles rise. Browsers without view() just show them. */
+  @supports (animation-timeline: view()) {
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 5% cover 24%; }
+  }
+}
+@keyframes burn { from { transform: scale(1, 1); } to { transform: scale(.93, .9); } }
+@keyframes rise { from { opacity: 0; transform: translateY(44px); } }
+
+/* Reduced motion: the launch field is a still, the areas become a plain list. */
+@media (prefers-reduced-motion: reduce) {
+  .fl-captions { position: relative; display: grid; gap: 2rem; padding: 4rem 1rem; background: hsl(var(--background)); grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); max-width: 80rem; margin-inline: auto; }
+  .fl-captions .fl-name { font-size: 1.75rem; }
+  .fl-dots { display: none; }
+  .flight { background: hsl(var(--background)); }
+  .fl-scene { background: #2b3e5b; }
+}

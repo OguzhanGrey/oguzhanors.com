@@ -18,7 +18,7 @@ export const experience = [
         role: "Software Developer (Backend / Full-Stack)",
         place: "SoftApp",
         period: "01/2026 – 11/2026",
-        text: "Built features with Next.js and TypeScript, wrote REST APIs, worked on the PostgreSQL database, and made React components with Redux. I did my internship here in July and August 2026 and then continued full-time.",
+        text: "Built features with Next.js and TypeScript, wrote REST APIs, worked on the PostgreSQL database, and made React components with Redux. I worked full-time, and my July and August 2026 internship was also here.",
     },
     {
         role: "Instructor & Mentor (part-time)",

@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Archivo } from 'next/font/google';
 import './globals.css';
 import { site } from '@/lib/profile';
 import { ScrollToTop } from '@/components/ui/scroll-to-top';
 
-const inter = Inter({
+const archivo = Archivo({
     subsets: ['latin', 'latin-ext'],
     display: 'swap',
-    variable: '--font-inter',
+    axes: ['wdth'],
+    variable: '--font-archivo',
 });
 
 export const metadata: Metadata = {
@@ -53,7 +54,7 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" className="dark" style={{ colorScheme: 'dark' }} suppressHydrationWarning>
-            <body className={`${inter.variable} font-sans min-h-screen flex flex-col`}>
+            <body className={`${archivo.variable} font-sans min-h-screen flex flex-col`}>
                 {children}
                 <ScrollToTop />
             </body>

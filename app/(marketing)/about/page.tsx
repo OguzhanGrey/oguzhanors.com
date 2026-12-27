@@ -28,12 +28,12 @@ export default function AboutPage() {
                     <h1 className="text-4xl font-extrabold tracking-tight text-white md:text-5xl">About me</h1>
                     <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-white/75">
                         <p>
-                            I study computer engineering at Adnan Menderes University in Aydın. Most of my
-                            project time has gone into rockets: reading sensors on an STM32, deciding when to open
-                            the parachute, and getting the data down to the ground station.
+                            I study computer engineering at Adnan Menderes University in Aydın. In the
+                            rocket teams I worked on flight software: reading sensors on an STM32, deciding when to
+                            open the parachute, and getting the data down to the ground station.
                         </p>
                         <p>
-                            My other interest is machine learning, mainly natural language processing. I also
+                            In machine learning I mainly work on natural language processing. I also
                             have work experience in web development, so I am used to building the software
                             around a model or a device as well.
                         </p>

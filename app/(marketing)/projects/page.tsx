@@ -27,8 +27,7 @@ export default function ProjectsPage() {
                 <Container>
                     <h1 className="text-4xl font-extrabold tracking-tight text-white md:text-5xl">Projects</h1>
                     <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/70">
-                        Flight software and telemetry from the rocket teams, course work in NLP, and a few
-                        older web applications.
+                        Embedded, machine learning and web projects from teams, courses and my own time.
                     </p>
 
                     {groups.map((group) => (
