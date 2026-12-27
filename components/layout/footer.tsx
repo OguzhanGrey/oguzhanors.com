@@ -10,7 +10,7 @@ export function Footer() {
                     <p className="font-semibold text-white">{site.name}</p>
                     <p className="mt-1 text-sm text-white/60">{site.title}</p>
                 </div>
-                <div className="flex flex-wrap gap-x-6 text-sm">
+                <div className="flex flex-wrap gap-x-6 pr-16 text-sm md:pr-0">
                     <a href={`mailto:${site.email}`} className={link}>{site.email}</a>
                     <a href={site.github} target="_blank" rel="noopener noreferrer" className={link}>GitHub</a>
                     <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={link}>LinkedIn</a>

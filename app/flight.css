@@ -58,6 +58,7 @@
   .fl-shade { height: 62svh; }
   .landing { --r: 40svh; --x: 66%; min-height: 118svh; }
   .landing .fl-chute { --u: calc(var(--r) * .3); bottom: calc(33svh + var(--u) * 1.98); }
+  .landing-sign { padding-right: 4.5rem; }
   .landing-shade { width: 100%; height: 75%; background: linear-gradient(to top, hsl(var(--background) / .92) 35%, transparent); }
 }
 
