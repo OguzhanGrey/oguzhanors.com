@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
   experimental: {
     optimizePackageImports: ['lucide-react'],
@@ -26,6 +27,7 @@ const nextConfig = {
               "connect-src 'self'",
               "frame-src 'none'",
               "object-src 'none'",
+              "frame-ancestors 'none'",
               "base-uri 'self'",
               "form-action 'self'",
               "upgrade-insecure-requests",

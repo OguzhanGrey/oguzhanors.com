@@ -1,36 +1,37 @@
 ---
 title: "Designing Flight State Machines That Don't Explode"
-date: "2023-11-04"
-description: "Why predictable state transitions are the only thing separating a successful flight from a lawn dart."
-tags: ["Avionics", "C++", "Architecture"]
+date: "2026-02-22"
+description: "Why clear state transitions matter more than elegant code in a rocket."
+tags: ["Avionics", "C", "Architecture"]
 ---
 
-Writing a flight state machine for a rocket isn't about making the code elegant. It's about making sure you know exactly what the vehicle is doing when a barometric sensor inevitably glitches at Mach 1.
+A flight state machine for a rocket does not have to be elegant. You have to know exactly what the software will do when a barometric sensor gives a wrong value.
 
-Early on in my embedded journey, I wrote a flight computer using deeply nested `if` statements. It was a nightmare to debug. A random pressure spike would trick the code into thinking we were descending, firing the recovery system prematurely. 
+Nested `if` statements make this hard. Each new condition adds paths that nobody tested, and one pressure spike can look like the start of the descent. If that fires the recovery system on the way up, the flight is over.
 
-I quickly learned why the aerospace industry relies on strict, mathematically provable Finite State Machines (FSMs).
+A finite state machine is easier to check. The rocket is in one state at a time, and each state has only a few ways out.
 
-**The Only States That Matter**
+**The seven states**
 
-For a standard suborbital flight, the state machine is actually pretty simple:
-- `IDLE`: Sitting on the pad, waiting for launch command.
-- `BOOST`: Motor is burning, high acceleration.
-- `COAST`: Motor is burnt out, coasting to apogee.
-- `APOGEE`: Highest point reached, deploy drogue.
-- `DESCENT`: Falling under parachute.
-- `LANDED`: Stop logging, save power.
+The [Titan flight computer](/projects/titan-flight-computer) uses these:
+- `PAD`: waiting for launch.
+- `BOOST`: the motor is burning.
+- `COAST`: the motor is out and the rocket is still climbing.
+- `APOGEE`: the highest point.
+- `DROGUE_DESCENT`: falling under the small parachute.
+- `MAIN_DESCENT`: falling under the main parachute.
+- `LANDED`: on the ground.
 
-The trick isn't defining the states—it's defining the **transitions**. 
+Naming the states is the easy part. The **transitions** need the work.
 
-**Voting Systems and Debouncing**
+**Do not trust one reading**
 
-You can't rely on a single sensor reading to trigger a state change. If an accelerometer spikes to 5G for one millisecond because someone tapped the airframe, you don't want the rocket thinking it just launched.
+A single reading should never change the state. If someone taps the airframe and the sensor jumps for a millisecond, the rocket must not think it has launched.
 
-We implemented a voting system. The state transition logic required:
-1. Acceleration > 3G for at least 3 consecutive loops (at 100Hz).
-2. Altitude must be strictly increasing.
+So a transition needs several readings in a row that agree. It is the same idea as debouncing a button. For apogee, the altitude has to keep dropping over a rolling window, and the result is checked against the expected time to apogee.
 
-By debouncing the physical sensor data the same way you'd debounce a physical button on a UI, the system became rock solid.
+**Plan for a reset**
 
-Building avionics taught me to always assume the input data is lying to you. Your architecture has to be resilient enough to handle lies without entering an unrecoverable state.
+The microcontroller can also reset in the air. The current state is saved in non-volatile memory, so after a watchdog reset the software continues from the right place and does not start again on the pad.
+
+I now assume that any input can be wrong, and I ask what the next state would be if it were.

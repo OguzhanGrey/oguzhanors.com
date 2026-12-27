@@ -17,8 +17,8 @@ export async function generateStaticParams() {
     }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
-    const post = getPostBySlug(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+    const post = getPostBySlug((await params).slug);
     if (!post) return { title: "Not Found" };
 
     return {
@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     };
 }
 
-export default function PostDetailPage({ params }: { params: { slug: string } }) {
-    const post = getPostBySlug(params.slug);
+export default async function PostDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+    const post = getPostBySlug((await params).slug);
 
     if (!post) {
         notFound();
@@ -65,7 +65,7 @@ export default function PostDetailPage({ params }: { params: { slug: string } })
                             <div className="flex items-center gap-2 text-sm text-white/60">
                                 <Calendar className="w-4 h-4" />
                                 <time dateTime={post.date}>
-                                    {new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                                    {new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
                                 </time>
                             </div>
 

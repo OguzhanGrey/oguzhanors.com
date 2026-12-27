@@ -1,25 +1,29 @@
 ---
 title: "Why Simple Architectures Win"
-date: "2022-10-12"
-description: "The hidden costs of adopting microservices and complex message queues too early."
+date: "2026-02-22"
+description: "The hidden costs of adopting microservices and message queues too early."
 topic: "Web"
 tags: ["Architecture", "Backend", "Node.js"]
 ---
 
-Engineers love complex solutions. There's a natural dopamine hit that comes from drawing a diagram with a dozen distinct services, load balancers, message queues, and distributed databases. It feels like "real" engineering.
+It is fun to draw a diagram with many services, a message queue and several databases. It looks like serious engineering. For a small project it is usually a mistake.
 
-I fell into this trap on a project a few years ago. We were building a system to ingest telemetry data from a fleet of test vehicles. Before we even had 10 active users, I designed a microservices architecture using RabbitMQ, a separate auth service, an ingestion service, and a frontend aggregation API.
+**One new field, four changes**
 
-**The Distributed Monolith**
+Take a system that collects sensor data. It has an ingestion service, an auth service, a message queue and an API for the frontend. Now add one new sensor field.
 
-Within three months, development ground to a halt. To add a single new sensor field, an engineer had to update the database schema, update the ingestion service payload validation, update the RabbitMQ message struct, and finally update the API layer. 
+You change the database schema, the validation in the ingestion service, the queue message and the API. Then you deploy them in the right order.
 
-We hadn't built a microservices architecture. We had built a distributed monolith. We had all the deployment complexity of microservices, but because the services were tightly coupled to the data model, we had none of the independent scalability benefits.
+This is called a distributed monolith. The parts run separately, but they all depend on the same data model. You pay for microservices and do not get the independence.
 
-**Retreating to the Monolith**
+**One application with clear modules**
 
-We made the painful decision to rewrite the core logic into a single, modular Node.js monolith. 
+In a single Node.js application the same change stays in one repository. You can follow a request from the router to the database and back. You deploy one Docker container.
 
-The result? Feature velocity skyrocketed. An engineer could trace a request from the router, down to the database, and back up to the response in a single file tree. Deployment meant pushing one Docker container.
+The modules still need clear borders. If one of them has to scale on its own later, it is easier to take out.
 
-I’m not saying microservices are bad. But they solve organizational scaling problems, not necessarily technical ones. Until your engineering team is too big to comfortably work in a single repository, stick to a well-structured monolith. Complexity is a liability, not a badge of honor.
+**When microservices make sense**
+
+They help when several teams work on the same product and block each other, or when one part has a very different load. A student project or a small product rarely has these problems.
+
+So I start with one application and split it only when there is a clear reason.

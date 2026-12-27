@@ -27,8 +27,8 @@ export function Navigation() {
     return (
         <header
             className={cn(
-                "fixed inset-x-0 top-0 z-50 border-b py-3 transition-colors duration-300",
-                isScrolled ? "border-white/10 bg-background" : "border-transparent"
+                "fixed inset-x-0 top-0 z-50 border-b bg-background py-3 transition-colors duration-300",
+                isScrolled ? "border-white/10" : "border-transparent"
             )}
         >
             <Container>

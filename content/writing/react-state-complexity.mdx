@@ -1,29 +1,27 @@
 ---
 title: "Stepping Back from Redux: A Case for Simpler State"
-date: "2023-01-29"
-description: "Reflections on over-engineering frontend state and why context is usually enough."
+date: "2026-02-22"
+description: "When Redux helps, when it does not, and where to keep state in a React app."
 topic: "Web"
 tags: ["React", "Architecture", "Frontend"]
 ---
 
-There was a period in web development where if you were building a React app, you were using Redux. Period. It didn't matter if your app was an enterprise dashboard or a to-do list; we were all writing deeply nested reducers and massive action payload files.
+I used Redux Toolkit in team projects such as [MoneyGuard](/projects/money-guard) and [SlimMoms](/projects/slimmoms). For the [Word Chain Game](/projects/word-chain-game) I used only React Context. Comparing them changed how I choose.
 
-I built several large-scale apps this way. The boilerplate was painful, but the promise was "predictability." 
+**What Redux is good at**
 
-**The Predictability Myth**
+In MoneyGuard, the balance, the transaction list and the charts all use the same data. One store keeps them in step, and in a team everyone knows where the data is.
 
-What I found in practice was that a global store didn't actually make the app predictable. It just centralized the chaos. Components that had absolutely no business knowing about the global authentication state were suddenly wired into the same store that handled UI modal toggles. 
+**Where it gets in the way**
 
-When you make everything globally accessible, you break encapsulation. Tracking down a bug often meant tracing an action dispatched from a header component that somehow triggered a re-render in a deeply nested footer widget.
+The trouble starts when everything goes into the store, even whether a modal is open. Then a small component depends on global state, and to understand one click you have to follow an action through several files.
 
-**Embracing Context and Local State**
+**Where I keep state now**
 
-These days, I aggressively avoid global state until it's absolutely unavoidable. 
+1. **Data from the server:** user profiles and lists. A library such as React Query or SWR handles loading and caching.
+2. **State of one component:** an open dropdown or the text in an input. `useState` is enough.
+3. **A few shared values:** the theme or the signed-in user. React Context is enough.
 
-Most data falls into two categories:
-1. **Server Cache**: User profiles, lists of items from the database. (Use React Query or SWR).
-2. **Local UI State**: Is this dropdown open? What is typed in this input? (Use `useState`).
+If many screens change the same data, I still use Redux Toolkit.
 
-The leftover "true global state" (like a user's dark mode preference) is so minimal that a standard React Context provider is more than enough. 
-
-Architecture is largely about drawing boundaries. Pulling everything into one giant object isn't architecture, it's a lack of boundaries. Keeping state as close to where it's used as possible is the hardest, but most rewarding, discipline in modern frontend development.
+I try to keep state close to where it is used and move it up only when another component needs it.

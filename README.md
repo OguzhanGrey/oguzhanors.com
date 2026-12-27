@@ -2,7 +2,7 @@
 
 Personal site: https://oguzhanors-com.vercel.app
 
-Built with Next.js 14, TypeScript and Tailwind CSS. Projects and articles are MDX files. Pages are generated at build time.
+Built with Next.js 15, TypeScript and Tailwind CSS. Projects and articles are MDX files. Pages are generated at build time.
 
 ## Run locally
 

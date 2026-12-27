@@ -1,34 +1,32 @@
 ---
 title: "Bridging Bare-Metal to the Web: Parsing Binary in Node.js"
-date: "2023-08-22"
-description: "How to efficiently pump high-speed telemetry from a serial port to a React dashboard."
+date: "2026-02-22"
+description: "How to read a binary telemetry stream from a serial port in Node.js and show it in the browser."
 topic: "Web"
 tags: ["Node.js", "WebSockets", "Hardware"]
 ---
 
-There is a weird cultural divide in software. Front-end devs live in a world of JSON and REST APIs, while embedded devs live in a world of hex dumps and bitwise shifts. 
+Web developers mostly work with JSON. Embedded developers work with bytes. To show rocket telemetry in a browser, you need something in between.
 
-When I was building a ground station dashboard for our telemetry system, I had to bridge this gap. The hardware blasted binary packets over a USB serial connection, and the React frontend needed real-time JSON updates. Node.js sat in the middle.
+Our own [ground station](/projects/telemetry-ground-station-system) is written in Python. The same job can be done in Node.js, and it is a good way to learn `Buffer`.
 
-A lot of web devs get intimidated by NodeJS `Buffer` objects, but they are incredibly powerful once you understand them.
+**The stream problem**
 
-**The Streaming Problem**
+A serial port does not give you neat packets. It gives you a stream of bytes. If a packet is 32 bytes long, you may get 10 bytes first and 22 bytes later. Parsing the first piece alone gives an error or wrong values.
 
-Serial ports don't send you neat, complete packets. They send streams of bytes. If your packet is 32 bytes long, the Node `serialport` library might emit a chunk of 10 bytes, then a chunk of 22 bytes. 
+The parser needs its own buffer and a few steps:
+1. Look for the sync word (`0xAA 0x55`).
+2. Wait until the buffer holds one full packet. The length is fixed, so this is a simple comparison.
+3. Calculate the CRC and compare it with the last two bytes.
+4. If it matches, read the values into a JavaScript object.
+5. If it does not match, move one byte forward and look for the sync word again.
 
-If you try to parse the first chunk, your program crashes.
+The last step is easy to forget. The sync bytes can also appear inside the data, so throwing away the whole buffer after a bad CRC can lose a good packet.
 
-I had to write a parser that maintained an internal buffer. It essentially worked like a state machine:
-1. Scan the stream for the start bytes (`0xAA 0x55`).
-2. Read the length byte.
-3. Wait until the internal buffer length >= payload length + checksum.
-4. Extract the full slice, calculate the CRC.
-5. If CRC matches, unpack the bytes into a JavaScript object.
+**Sending it to the browser**
 
-**Performance Over the Wire**
+For a few packets per second, `JSON.stringify` and a WebSocket are enough.
 
-Once parsed, the temptation is to `JSON.stringify` the whole object and blast it over WebSockets to React. For 5Hz data, fine. For 100Hz data with 40 variables, you will absolutely choke the browser's main thread.
+At higher rates, drawing is usually the slow part. The page does not need to render every packet. Keep the latest values and update the screen at a fixed rate, for example 10 times per second. If that is still not enough, send binary data and parse it in a Web Worker.
 
-We ended up packing the data back into a compressed binary format (using ArrayBuffers) before sending it over the WebSocket. On the React side, a Web Worker unpacked it and only updated the UI components that actually needed a re-render.
-
-It was a great lesson: just because manipulating JSON is easy doesn't mean it's the right choice for high-frequency data.
+I would start with JSON and measure before making it more complex.

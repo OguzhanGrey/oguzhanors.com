@@ -1,27 +1,31 @@
 ---
 title: "Pragmatic Sensor Filtering: You (Probably) Don't Need a Kalman Filter"
-date: "2023-05-18"
+date: "2026-02-22"
 description: "How to deal with noisy hardware data without overcomplicating your firmware."
 tags: ["Embedded", "Math", "Engineering"]
 ---
 
-If you read enough aerospace textbooks, you'd think every single sensor reading on earth needs to be passed through a six-state Extended Kalman Filter before it's usable. 
+If you read enough about flight software, you may think every sensor reading has to go through an Extended Kalman Filter first.
 
-When I first started working with raw IMU (Inertial Measurement Unit) data for a small flight vehicle, I spent weeks trying to tune a complex filter. The math was beautiful on paper. In practice, rounding errors on the 32-bit microcontroller and incredibly noisy vibration data from the motor turned my majestic matrix math into a random number generator.
+A Kalman filter is a good tool, but it has a cost. You need a model of the motion and noise values that match your hardware. When the output looks wrong, it is hard to tell which part is the cause.
 
-**The Power of the Exponential Moving Average**
+**The exponential moving average**
 
-I threw out the Kalman filter and implemented a simple Exponential Moving Average (EMA).
+On the [Titan flight computer](/projects/titan-flight-computer) the pressure data was noisy because of vibration and wind. I used an exponential moving average (EMA):
 
 ```c
-// Alpha is between 0 and 1. Lower means smoother but more lag.
-filtered_value = (alpha * new_reading) + ((1.0 - alpha) * previous_filtered_value);
+// alpha is between 0 and 1. Lower means smoother but more lag.
+filtered = alpha * reading + (1.0f - alpha) * filtered;
 ```
 
-It took one line of C code. It required almost zero CPU cycles. And guess what? It worked perfectly for our use case. We just needed to smooth out high-frequency vibrations to detect apogee, we didn't need millimeter-level precision.
+It is one line of C, needs one stored value and takes almost no CPU time. To find apogee we needed a smooth altitude curve, not centimeter precision.
 
-**Know Your Operational Envelope**
+**The price is lag**
 
-The lesson here is knowing your operational envelope. If you're building a guided missile, yes, you need a Kalman filter. If you're trying to figure out if your vehicle is generally pointing up or generally tumbling, a basic low-pass filter is infinitely more reliable because it's easier to debug.
+A smoother curve reacts later. If alpha is too low, the software sees apogee after it has passed. The value has to be a balance between noise and delay, so test it with recorded data.
 
-Hardware gives you noisy, ugly data. Don't immediately reach for the most academically rigorous tool to clean it up. Reach for the tool that completely eliminates the failure mode you care about most, and nothing more.
+**Know what you need**
+
+If you have to combine several sensors to estimate position and attitude, a Kalman filter makes sense. If you only need to know whether the rocket is still climbing, a low-pass filter is easier to test and debug.
+
+I start with the simplest filter that prevents the failure I care about, and I add more only when the data shows that it is not enough.

@@ -1,22 +1,29 @@
-export type RateLimitInfo = {
+type RateLimitInfo = {
     count: number;
-    lastReset: number;
+    start: number;
 };
 
+const MAX_ENTRIES = 5000;
 const rateLimits = new Map<string, RateLimitInfo>();
 
-export function rateLimit(ip: string, limit: number, windowMs: number): boolean {
+// Kept in memory, so each server instance counts on its own.
+export function rateLimit(key: string, limit: number, windowMs: number): boolean {
     const now = Date.now();
-    const info = rateLimits.get(ip);
+    const info = rateLimits.get(key);
 
-    if (!info || now - info.lastReset > windowMs) {
-        rateLimits.set(ip, { count: 1, lastReset: now });
+    if (info && now - info.start <= windowMs) {
+        if (info.count >= limit) return false;
+        info.count += 1;
         return true;
     }
 
-    if (info.count >= limit) {
-        return false;
+    if (rateLimits.size >= MAX_ENTRIES) {
+        rateLimits.forEach((value, k) => {
+            if (now - value.start > windowMs) rateLimits.delete(k);
+        });
+        if (rateLimits.size >= MAX_ENTRIES) return false;
     }
-    info.count += 1;
+
+    rateLimits.set(key, { count: 1, start: now });
     return true;
 }
