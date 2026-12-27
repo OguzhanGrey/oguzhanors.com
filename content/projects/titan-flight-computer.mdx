@@ -1,27 +1,31 @@
 ---
 title: "Titan Flight Computer"
 date: "2025-10-12"
-description: "Custom avionics system built around STM32 Nucleo-H7 for high-power rocketry."
+period: "10/2024 – 10/2025"
+role: "Software Lead"
+description: "A flight computer on the STM32 Nucleo-H7 with a 7-state flight state machine, apogee detection and a watchdog."
 category: "Embedded"
-tags: ["C", "STM32", "FreeRTOS", "BMP388"]
-featured: true
-links: null
-image: "https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&q=80&w=1000"
+tags: ["C", "C++", "STM32", "FreeRTOS", "BMP388"]
 ---
 
-### Architecture & Context
-As the software lead preparing for IREC 2026, my primary focus was designing a deterministic, reliable flight computer. The core hardware is based around the STM32 Nucleo-H7 series. High-power rocketry doesn't forgive software freezing up, so the entire architecture is built around predictable state transitions rather than complex asynchronous event loops. 
+Titan is a university student team in the TEKNOFEST Rocket Competition. I led its software work from October 2024 to October 2025. The team ranked **1st in Aydın at the preliminary design report (ÖTR) stage**.
 
-### Finite State Machine
-The core of the flight software is a heavily strictly defined finite state machine (FSM). The vehicle transitions through `PAD`, `BOOST`, `COAST`, `APOGEE`, `DROGUE_DESCENT`, `MAIN_DESCENT`, and `LANDED`. I avoided dynamic memory allocation entirely. Everything is statically allocated at boot. State transitions are verified by multiple consecutive sensor readings (a simple software debounce) to prevent a single noisy pressure spike from prematurely deploying the parachute.
+The flight computer runs on an STM32 Nucleo-H7 with FreeRTOS. A rocket cannot wait for software that froze, so I kept the design simple and predictable.
 
-### Sensor Integration & Apogee Detection
-For altitude tracking, we integrated the BMP388 barometric sensor via SPI. Raw pressure data is inherently noisy due to airframe vibration and wind shear. To get a clean altitude curve, I implemented a fast, low-overhead exponential moving average (EMA) filter. 
+### State machine
 
-Apogee detection relies on seeing a consistent drop in altitude over a rolling window. Once the condition is met and verified against the expected time-to-apogee safety bounds, the FSM triggers the recovery logic. 
+The flight is split into seven states: `PAD`, `BOOST`, `COAST`, `APOGEE`, `DROGUE_DESCENT`, `MAIN_DESCENT` and `LANDED`. There is no dynamic memory allocation. Everything is allocated at boot. A state changes only after several sensor readings in a row agree, so one noisy pressure value cannot open the parachute early.
 
-### Recovery & Safety
-The deployment strategy uses dedicated hardware timers to fire pyro channels. If the main flight loop hangs, an independent hardware watchdog timer (IWDG) resets the MCU. We store the current flight state in non-volatile memory so that upon a watchdog reset, the computer wakes up, realizes it's in freefall, and immediately resumes recovery operations.
+### Finding apogee
 
-### What I'd Improve
-Currently, the state machine is heavily coupled to the BMP388 sampling rate. If we switch to an inertial-based apogee detection using an IMU in the future, the FSM timing will need a refactor to cleanly ingest multi-rate sensor fusion data.
+Altitude comes from a BMP388 barometric sensor over SPI. The raw pressure is noisy because of vibration and wind, so I smooth it with an exponential moving average.
+
+Apogee is detected when the altitude keeps dropping over a rolling window. The result is also checked against the expected time to apogee before the recovery logic starts.
+
+### Recovery and safety
+
+Hardware timers fire the recovery pyro channels. If the main loop hangs, an independent watchdog (IWDG) resets the microcontroller. The current flight state is saved in non-volatile memory, so after a reset the computer knows it is in the air and continues with recovery.
+
+### What I would improve
+
+The state machine depends too much on the BMP388 sampling rate. Adding an IMU for apogee detection would mean changing the timing so it can take data from sensors that run at different speeds.

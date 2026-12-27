@@ -1,0 +1,23 @@
+---
+title: "Accident Type Classification with NLP"
+date: "2026-12-01"
+period: "2026"
+role: "Term project"
+description: "Reading construction accident reports and predicting the accident type, from TF-IDF to fine-tuned BERT models and LLMs."
+category: "AI / ML"
+tags: ["Python", "scikit-learn", "Transformers", "LLM", "LoRA"]
+---
+
+This is my term project for the Natural Language Processing with Machine Learning course. The input is a short accident report from a construction site (OSHA). The output is one of four accident types: fall, struck-by, caught-in/between or electrocution.
+
+### What I compare
+
+1. **Classical models:** TF-IDF, Word2Vec and FastText features with classifiers such as Logistic Regression, SVM and LightGBM.
+2. **BERT models:** first as frozen encoders, then fine-tuned on the task.
+3. **Large language models:** zero-shot and few-shot prompts, and one smaller model fine-tuned with LoRA.
+
+### Keeping the comparison fair
+
+The data set is small, 530 reports, so it is easy to fool yourself. Every method uses the same five folds. Everything that is learned comes from the training part only, and the code stops if a test report gets into training. Differences between methods are checked with statistical tests.
+
+I will add the results and the code after the course is finished.

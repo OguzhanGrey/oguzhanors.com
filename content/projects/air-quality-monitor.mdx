@@ -1,25 +1,23 @@
 ---
-title: "Air Quality & Climate Monitoring Station"
+title: "Air Quality & Climate Station"
 date: "2023-05-15"
-description: "A C-based embedded system aggregating environmental data from a multi-sensor array to calculate real-time air quality indexes."
+description: "A microcontroller system in C that reads several sensors and turns them into one air quality index."
 category: "Embedded"
-tags: ["C", "I2C/SPI", "BMP388", "Sensor Fusion"]
-featured: false
-links: null
-image: "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&q=80&w=1000"
+tags: ["C", "I2C", "SPI", "BMP388"]
 ---
 
-During my academic studies, my team and I engineered a dedicated climate and air quality monitoring station. The goal was to build a robust data logger capable of reading raw environmental metrics—temperature, barometric pressure, humidity, and volatile organic compounds (VOCs)—and translating them into a unified Air Quality Index (AQI).
+This was a team project at university. The station measures temperature, pressure, humidity and gases, and combines them into one Air Quality Index (AQI).
 
-### Hardware & Sensor Array
-The core logic was written entirely in C and deployed on a small-footprint microcontroller. For barometric pressure and high-resolution temperature sensing, we utilized the **BMP388** via SPI, alongside dedicated humidity and gas sensors communicating over the I2C bus.
+### Hardware
 
-A significant part of the engineering effort went into managing bus contention. Querying multiple sensors simultaneously on a shared I2C bus without proper timeout handling can easily stall the MCU. I implemented strict, non-blocking polling loops to ensure continuous data flow.
+The code is written in C. A **BMP388** gives pressure and temperature over SPI. The humidity and gas sensors are on the I2C bus.
 
-### Data Processing & Noise Reduction
-Raw sensor data is inherently noisy. A drafty room or nearby heat source causes micro-fluctuations in the sensor's analog-to-digital converters (ADCs). 
+One sensor that does not answer can block a shared I2C bus and stop the whole program. I used non-blocking polling loops with timeouts so the data keeps coming.
 
-Instead of passing these noisy raw integers directly to the display, we implemented a sliding window average (Digital Low-Pass Filter) in software. This drastically smoothed out the pressure and humidity curves, making the resulting AQI calculations deterministic and stable. 
+### Cleaning the data
 
-### Why This Mattered
-This project laid the foundational academic groundwork for my current avionics work. Learning how to properly interface with the BMP388 at the register level—handling calibration coefficients and timing requirements—directly translated into the apogee detection algorithms I now write for high-power rocketry.
+A draft or a warm object nearby is enough to move the readings. We used a sliding window average, a simple digital low-pass filter. The pressure and humidity curves became smoother and the AQI stopped jumping.
+
+### Where it led
+
+I learned to use the BMP388 at register level here, including its calibration values and timing. I later used the same sensor for apogee detection in the [Titan flight computer](/projects/titan-flight-computer).

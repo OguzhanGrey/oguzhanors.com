@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: "Contact",
-    description: "Get in touch with Oğuzhan Örs. Open to freelance projects, full-time roles, and technical collaborations.",
+    description: "Contact Oğuzhan Örs about embedded software, machine learning and engineering roles.",
     alternates: { canonical: "/contact" },
 };
 

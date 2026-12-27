@@ -8,6 +8,7 @@ import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { site } from "@/lib/profile";
 
 export default function ContactPage() {
     const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -58,7 +59,7 @@ export default function ContactPage() {
         <>
             <Navigation />
 
-            <main className="flex-1 pt-32 pb-24 border-b border-white/10">
+            <main className="flex-1 pt-28 pb-20 md:pt-36">
                 <Container className="max-w-4xl">
 
                     <div className="grid md:grid-cols-12 gap-12 md:gap-20">
@@ -66,30 +67,26 @@ export default function ContactPage() {
                             <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-2">
                                 Get in touch
                             </h1>
-                            <p className="text-lg text-white/60 leading-relaxed">
-                                I'm currently open to new opportunities matching my skill set. Whether you have a question about a project, want to discuss systems architecture, or have an interesting role to pitch—my inbox is open.
+                            <p className="text-lg text-white/70 leading-relaxed">
+                                I am open to roles in embedded software and machine learning. You can also write to me about a project.
                             </p>
-
-                            <div className="hidden md:block mt-8 p-6 rounded-xl border border-white/5 bg-white/[0.02]">
-                                <h3 className="font-semibold text-white mb-2">Based in</h3>
-                                <p className="text-white/60">Aydın, Turkey</p>
-                                <div className="h-px bg-white/10 my-4" />
-                                <h3 className="font-semibold text-white mb-2">Working Hours</h3>
-                                <p className="text-white/60">Mon-Fri, GMT+3</p>
-                            </div>
+                            <p className="text-white/70">
+                                <a href={`mailto:${site.email}`} className="inline-block py-2 text-accent underline underline-offset-4 hover:text-white">{site.email}</a>
+                                <span className="block">{site.location} (GMT+3)</span>
+                            </p>
                         </div>
 
                         <div className="md:col-span-7">
-                            <Card className="p-8 md:p-10 border-white/10 bg-black shadow-2xl">
+                            <Card className="p-5 sm:p-8 md:p-10 border-white/10">
 
                                 {status === "success" ? (
                                     <div className="flex flex-col items-center justify-center py-16 text-center animate-in fade-in zoom-in duration-500">
                                         <div className="w-16 h-16 bg-green-500/10 rounded-full flex items-center justify-center mb-6">
                                             <CheckCircle2 className="w-8 h-8 text-green-500" />
                                         </div>
-                                        <h3 className="text-2xl font-bold text-white mb-2">Message Received</h3>
+                                        <h3 className="text-2xl font-bold text-white mb-2">Message sent</h3>
                                         <p className="text-white/60 mb-8 max-w-sm">
-                                            Thanks for reaching out! I've received your message and will get back to you as soon as possible.
+                                            Thank you. I will reply as soon as I can.
                                         </p>
                                         <Button variant="outline" onClick={() => setStatus("idle")}>
                                             Send another message
@@ -121,8 +118,8 @@ export default function ContactPage() {
                                                     name="name"
                                                     required
                                                     disabled={status === "loading"}
-                                                    className="w-full bg-white/[0.03] border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all disabled:opacity-50"
-                                                    placeholder="Oğuzhan ÖRS"
+                                                    className="w-full bg-white/[0.03] border border-white/20 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all disabled:opacity-50"
+                                                    placeholder="Your name"
                                                 />
                                             </div>
                                             <div className="space-y-2.5">
@@ -135,8 +132,8 @@ export default function ContactPage() {
                                                     name="email"
                                                     required
                                                     disabled={status === "loading"}
-                                                    className="w-full bg-white/[0.03] border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all disabled:opacity-50"
-                                                    placeholder="john@example.com"
+                                                    className="w-full bg-white/[0.03] border border-white/20 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all disabled:opacity-50"
+                                                    placeholder="you@example.com"
                                                 />
                                             </div>
                                         </div>
@@ -151,8 +148,8 @@ export default function ContactPage() {
                                                 required
                                                 rows={6}
                                                 disabled={status === "loading"}
-                                                className="w-full bg-white/[0.03] border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all resize-y disabled:opacity-50"
-                                                placeholder="Hello, I'd like to discuss..."
+                                                className="w-full bg-white/[0.03] border border-white/20 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all resize-y disabled:opacity-50"
+                                                placeholder="Your message"
                                             />
                                         </div>
 
@@ -160,7 +157,7 @@ export default function ContactPage() {
                                             <Button
                                                 type="submit"
                                                 disabled={status === "loading"}
-                                                className={cn("w-full sm:w-auto min-w-[140px]", status === "loading" && "opacity-80")}
+                                                className={cn("h-11 w-full sm:w-auto min-w-[140px]", status === "loading" && "opacity-80")}
                                             >
                                                 {status === "loading" ? (
                                                     <>

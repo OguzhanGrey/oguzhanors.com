@@ -1,77 +1,52 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { getAllPosts } from "@/lib/mdx";
 import { Navigation } from "@/components/layout/navigation";
 import { Footer } from "@/components/layout/footer";
 import { Container } from "@/components/ui/container";
-import { Badge } from "@/components/ui/badge";
+import { formatMonth } from "@/lib/utils";
 
 export const metadata = {
     title: "Writing",
-    description: "Thoughts on software architecture, embedded systems, and engineering.",
+    description: "Notes on embedded systems, telemetry and software design.",
+    alternates: { canonical: "/writing" },
 };
 
 export default function WritingPage() {
     const posts = getAllPosts();
+    const groups = [
+        { title: "Embedded systems", posts: posts.filter((post) => post.topic !== "Web") },
+        { title: "Web and architecture", posts: posts.filter((post) => post.topic === "Web") },
+    ];
 
     return (
         <>
             <Navigation />
 
-            <main className="flex-1 pt-32 pb-24 border-b border-white/10">
-                <Container className="max-w-3xl">
-                    <div className="flex flex-col gap-4 mb-20">
-                        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white">
-                            Writing
-                        </h1>
-                        <p className="text-lg text-white/60">
-                            Thoughts on software architecture, embedded systems, and the intersection between high-level web tech and bare-metal programming.
-                        </p>
-                    </div>
+            <main className="flex-1 pt-28 pb-20 md:pt-36">
+                <Container className="max-w-4xl">
+                    <h1 className="text-4xl font-extrabold tracking-tight text-white md:text-5xl">Writing</h1>
+                    <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/70">
+                        Notes on embedded systems, telemetry and software design.
+                    </p>
 
-                    <div className="flex flex-col gap-12 sm:gap-16">
-                        {posts.map((post) => (
-                            <article key={post.slug} className="group relative flex flex-col items-start justify-between">
-                                <div className="flex items-center gap-4 text-sm text-white/40 mb-3">
-                                    <time dateTime={post.date} className="font-mono">
-                                        {new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
-                                    </time>
-                                </div>
-
-                                <div className="group relative">
-                                    <h2 className="text-2xl font-semibold text-white/90 group-hover:text-white transition-colors mb-3">
-                                        <Link href={`/writing/${post.slug}`}>
-                                            <span className="absolute -inset-y-6 -inset-x-4 md:-inset-x-6 z-20 sm:rounded-2xl" />
-                                            {post.title}
-                                        </Link>
-                                    </h2>
-                                    <p className="text-white/60 leading-relaxed mb-6 max-w-2xl">
-                                        {post.description}
-                                    </p>
-                                </div>
-
-                                {post.tags && (
-                                    <div className="flex flex-wrap items-center gap-2 z-10 relative">
-                                        {post.tags.map((tag) => (
-                                            <Badge key={tag} variant="secondary" className="bg-white/5 text-white/50 text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5">
-                                                {tag}
-                                            </Badge>
-                                        ))}
+                    {groups.map((group) => (
+                        <section key={group.title} className="mt-14">
+                            <h2 className="mb-6 text-2xl font-bold tracking-tight text-white">{group.title}</h2>
+                            {group.posts.map((post) => (
+                                <Link
+                                    key={post.slug}
+                                    href={`/writing/${post.slug}`}
+                                    className="group grid gap-x-10 gap-y-2 rounded-sm border-t border-white/10 py-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:grid-cols-[7rem_1fr]"
+                                >
+                                    <time dateTime={post.date} className="text-sm leading-7 text-white/60">{formatMonth(post.date)}</time>
+                                    <div>
+                                        <h3 className="text-xl font-semibold text-white transition-colors group-hover:text-accent">{post.title}</h3>
+                                        <p className="mt-2 leading-relaxed text-white/70">{post.description}</p>
                                     </div>
-                                )}
-
-                                <div className="hidden sm:flex items-center text-sm font-medium text-white/40 group-hover:text-white mt-6 transition-colors relative z-10">
-                                    Read article <ArrowRight className="ml-1.5 w-4 h-4 transition-transform group-hover:translate-x-1" />
-                                </div>
-                            </article>
-                        ))}
-
-                        {posts.length === 0 && (
-                            <div className="py-12 text-center text-white/40">
-                                No articles published yet.
-                            </div>
-                        )}
-                    </div>
+                                </Link>
+                            ))}
+                        </section>
+                    ))}
                 </Container>
             </main>
 

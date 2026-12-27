@@ -1,26 +1,25 @@
 ---
-title: "Telemetry & Ground Station System"
+title: "Telemetry & Ground Station"
 date: "2025-06-22"
-description: "High-frequency embedded telemetry pipeline and Python-based ground station receiver."
+description: "A binary telemetry protocol with CRC16 checks, and the multithreaded Python ground station that receives it."
 category: "Embedded"
-tags: ["C++", "Python", "UART", "Serial"]
-featured: true
-links: null
-image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1000"
+tags: ["C++", "Python", "UART", "CRC16-CCITT"]
 ---
 
-When a rocket leaves the pad, onboard SD card logging is great for post-flight analysis, but you need real-time data to know if the vehicle is safe. This project involved building the complete data pipeline from the STM32 MCU down to the ground station laptop.
+An SD card on the rocket is useful after the flight. During the flight you need live data. This project covers the whole path, from the STM32 to the laptop on the ground.
 
-### Telemetry Packet Structure
-Bandwidth is extremely constrained, so sending ASCII or JSON was out of the question. I designed a tightly packed, fixed-length binary structure. Every payload begins with a specific sync word (`0xAA 0x55`), followed by a 1-byte message ID, a tightly aligned data struct (altitude, acceleration, state enum), and a 2-byte CRC16 checksum at the tail.
+### Packet structure
 
-### CRC Validation & Noise
-Early tests showed that UART communication over long wires and unshielded RF modules introduces flipped bits. Without validation, the ground station would occasionally parse a corrupted byte as a 10,000-meter altitude spike. Implementing a standard CRC-CCITT on both the transmission and receiving ends entirely eliminated corrupt parses. If the CRC fails, the packet is silently dropped.
+Bandwidth is limited, so ASCII and JSON were too large. I designed a fixed-length binary packet. It starts with a sync word (`0xAA 0x55`), then a 1-byte message ID, the data (altitude, acceleration, flight state) and a 2-byte CRC16 at the end.
 
-### Python Ground Station
-On the receiving end, I wrote a headless Python ground station. It listens to the serial port, searches the byte stream for the sync word, extracts the fixed length, and validates the CRC. Once validated, it unpacks the binary structure into a Python dictionary. 
+### Why the CRC matters
 
-The strategy was to decouple parsing from logging. A producer thread handles the raw serial ingestion and pushes valid packets to a thread-safe queue. A consumer thread pulls from the queue, logs the raw hex to a CSV for replayability, and structures the data for any connected UI to read.
+In early tests, long wires and unshielded radio modules flipped bits. Without a check, one corrupted byte could show up as an altitude of 10,000 meters. With CRC16-CCITT on both sides, the ground station rejects a corrupted packet instead of showing it.
 
-### Decisions & Reflections
-I initially tried to build a complex Qt GUI directly into the parsing script. It was a mistake. Python's GIL caused the UI rendering to block the serial buffer, leading to dropped packets. Splitting the real-time parser into a standalone, headless logger and exposing the data over a local socket to a separate UI was a much more reliable engineering choice.
+### Python ground station
+
+The ground station reads the serial port, looks for the sync word, takes the fixed length and checks the CRC. Parsing and logging run in separate threads. One thread reads the port and puts valid packets in a queue. The other takes them out and writes them to a CSV file, so a flight can be replayed later.
+
+### What I learned
+
+I first put a Qt interface inside the parsing script. That was a mistake. Drawing the interface blocked the serial buffer and packets were lost. Moving the parser to its own program and sending the data to the interface over a local socket fixed it.

@@ -9,16 +9,16 @@ export interface Post extends BaseFrontmatter {
     slug: string;
     content: string;
     tags?: string[];
+    topic?: "Web";
 }
 
 export interface Project extends BaseFrontmatter {
     slug: string;
     content: string;
     category?: string;
-    featured?: boolean;
+    role?: string;
+    period?: string;
     tags?: string[];
     github?: string;
     website?: string;
-    image?: string;
-    status?: string;
 }

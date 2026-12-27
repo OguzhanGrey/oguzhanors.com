@@ -18,7 +18,7 @@ I threw out the Kalman filter and implemented a simple Exponential Moving Averag
 filtered_value = (alpha * new_reading) + ((1.0 - alpha) * previous_filtered_value);
 ```
 
-It took three lines of C code. It required almost zero CPU cycles. And guess what? It worked perfectly for our use case. We just needed to smooth out high-frequency vibrations to detect apogee, we didn't need millimeter-level precision.
+It took one line of C code. It required almost zero CPU cycles. And guess what? It worked perfectly for our use case. We just needed to smooth out high-frequency vibrations to detect apogee, we didn't need millimeter-level precision.
 
 **Know Your Operational Envelope**
 

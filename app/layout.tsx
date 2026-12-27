@@ -1,26 +1,27 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
+import { site } from '@/lib/profile';
 import { ScrollToTop } from '@/components/ui/scroll-to-top';
 
 const inter = Inter({
-    subsets: ['latin'],
+    subsets: ['latin', 'latin-ext'],
     display: 'swap',
     variable: '--font-inter',
 });
 
 export const metadata: Metadata = {
-    metadataBase: new URL('https://oguzhanors.com'),
+    metadataBase: new URL(site.url),
     title: {
-        default: 'Oğuzhan Örs | Software Developer',
+        default: `${site.name} | ${site.title}`,
         template: '%s | Oğuzhan Örs',
     },
-    description: 'Portfolio of an interdisciplinary software engineer specializing in scalable full-stack web applications and robust embedded real-time systems.',
+    description: site.description,
     openGraph: {
-        title: 'Oğuzhan Örs | Software Developer',
-        description: 'Portfolio of an interdisciplinary software engineer specializing in scalable full-stack web applications and robust embedded real-time systems.',
-        url: 'https://oguzhanors.com',
-        siteName: 'Oğuzhan Örs Portfolio',
+        title: `${site.name} | ${site.title}`,
+        description: site.description,
+        url: site.url,
+        siteName: site.name,
         locale: 'en_US',
         type: 'website',
     },
@@ -36,16 +37,13 @@ export const metadata: Metadata = {
         },
     },
     twitter: {
-        title: 'Oğuzhan Örs',
-        card: 'summary_large_image',
+        title: `${site.name} | ${site.title}`,
+        card: 'summary',
     },
     icons: {
         icon: '/logo.svg?v=3',
         apple: '/logo.svg?v=3',
     },
-    alternates: {
-        canonical: '/',
-    }
 };
 
 export default function RootLayout({

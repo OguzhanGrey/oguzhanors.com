@@ -1,8 +1,9 @@
 import { MetadataRoute } from 'next';
 import { getAllProjects, getAllPosts } from '@/lib/mdx';
+import { site } from '@/lib/profile';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = 'https://oguzhanors.com';
+    const baseUrl = site.url;
 
     // Core static routes
     const routes = ['', '/projects', '/writing', '/about', '/contact'].map((route) => ({

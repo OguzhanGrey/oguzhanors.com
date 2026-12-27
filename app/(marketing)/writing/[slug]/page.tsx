@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     return {
         title: post.title,
         description: post.description,
+        alternates: { canonical: `/writing/${post.slug}` },
     };
 }
 
@@ -38,13 +39,13 @@ export default function PostDetailPage({ params }: { params: { slug: string } })
         <>
             <Navigation />
 
-            <main className="flex-1 pt-32 pb-24 border-b border-white/10">
+            <main className="flex-1 pt-28 pb-20 md:pt-36">
                 <Container className="max-w-3xl">
 
                     <div className="mb-10">
                         <Link
                             href="/writing"
-                            className="inline-flex items-center text-sm font-medium text-white/50 hover:text-white transition-colors"
+                            className="inline-flex items-center text-sm font-medium text-white/70 hover:text-white transition-colors"
                         >
                             <ArrowLeft className="mr-2 h-4 w-4" />
                             Back to Writing
@@ -56,12 +57,12 @@ export default function PostDetailPage({ params }: { params: { slug: string } })
                             {post.title}
                         </h1>
 
-                        <p className="text-xl text-white/60 leading-relaxed mb-8">
+                        <p className="text-xl text-white/75 leading-relaxed mb-8">
                             {post.description}
                         </p>
 
                         <div className="flex flex-wrap items-center justify-between gap-6 pb-8 border-b border-white/10">
-                            <div className="flex items-center gap-2 text-sm text-white/40 font-mono">
+                            <div className="flex items-center gap-2 text-sm text-white/60">
                                 <Calendar className="w-4 h-4" />
                                 <time dateTime={post.date}>
                                     {new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
@@ -70,7 +71,7 @@ export default function PostDetailPage({ params }: { params: { slug: string } })
 
                             <div className="flex flex-wrap items-center gap-2">
                                 {post.tags?.map((tag) => (
-                                    <Badge key={tag} variant="secondary" className="bg-white/5 text-white/60 text-[10px] uppercase tracking-wider font-semibold py-0.5">
+                                    <Badge key={tag} variant="secondary" className="bg-white/5 text-white/70 py-0.5">
                                         {tag}
                                     </Badge>
                                 ))}

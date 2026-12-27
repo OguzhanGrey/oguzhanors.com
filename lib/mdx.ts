@@ -81,7 +81,3 @@ export function getAllProjects(): Project[] {
 
     return projects;
 }
-
-export function getFeaturedProjects(): Project[] {
-    return getAllProjects().filter((project) => project.featured);
-}

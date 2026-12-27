@@ -10,6 +10,7 @@ import { Footer } from "@/components/layout/footer";
 import { Badge } from "@/components/ui/badge";
 import { mdxComponents } from "@/components/ui/mdx-components";
 import { Button } from "@/components/ui/button";
+import { formatMonth } from "@/lib/utils";
 
 export async function generateStaticParams() {
     const projects = getAllProjects();
@@ -25,13 +26,14 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     return {
         title: project.title,
         description: project.description,
+        alternates: { canonical: `/projects/${project.slug}` },
     };
 }
 
 export default function ProjectDetailPage({ params }: { params: { slug: string } }) {
     const project = getProjectBySlug(params.slug);
 
-    if (!project) {
+    if (!project || project.published === false) {
         notFound();
     }
 
@@ -39,25 +41,25 @@ export default function ProjectDetailPage({ params }: { params: { slug: string }
         <>
             <Navigation />
 
-            <main className="flex-1 pt-32 pb-24 border-b border-white/10">
+            <main className="flex-1 pt-28 pb-20 md:pt-36">
                 <Container className="max-w-4xl">
 
                     <div className="mb-8">
                         <Link
                             href="/projects"
-                            className="inline-flex items-center text-sm font-medium text-white/50 hover:text-white transition-colors"
+                            className="inline-flex items-center text-sm font-medium text-white/70 hover:text-white transition-colors"
                         >
                             <ArrowLeft className="mr-2 h-4 w-4" />
                             Back to Projects
                         </Link>
                     </div>
 
-                    <header className="mb-16">
+                    <header className="mb-12">
                         <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-6">
                             {project.title}
                         </h1>
 
-                        <p className="text-xl text-white/60 leading-relaxed mb-8">
+                        <p className="text-xl text-white/75 leading-relaxed mb-8">
                             {project.description}
                         </p>
 
@@ -93,10 +95,10 @@ export default function ProjectDetailPage({ params }: { params: { slug: string }
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-2 text-sm text-white/40 mt-6 font-mono">
+                        <div className="flex items-center gap-2 text-sm text-white/60 mt-6">
                             <Calendar className="w-4 h-4" />
                             <time dateTime={project.date}>
-                                {new Date(project.date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                                {project.period ?? formatMonth(project.date)}
                             </time>
                         </div>
                     </header>

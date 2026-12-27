@@ -1,20 +1,16 @@
 ---
-title: "SlimMoms Application"
-description: "A full-stack platform composed of decoupled frontend and backend microservices."
+title: "SlimMoms"
 date: "2024-02-28"
-link: "https://github.com/orgs/SlimMoms-Tr/repositories"
+description: "A calorie tracking app with a React frontend and a separate Node.js API."
+category: "Web"
+tags: ["React", "Node.js", "Express", "MongoDB"]
 github: "https://github.com/orgs/SlimMoms-Tr/repositories"
-category: "Full-Stack"
-tags: ["Full-Stack", "Microservices", "API Design", "Architecture"]
-image: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&q=80&w=1000"
 ---
 
-SlimMoms is a comprehensive platform structurally divided into distinct frontend and backend repositories (`Slimmoms-app-frontend` and `Slimmoms-app-backend`), showcasing a clean, decoupled architecture.
+SlimMoms calculates a daily calorie need and lets users log what they eat by weight. It then shows a daily summary and a list of foods to avoid.
 
-### Architectural Decisions
-By splitting the application into two dedicated repositories, the project enforces strict API boundaries. 
+### Structure
+- **Backend:** a REST API with Node.js, Express and MongoDB. It handles login with JWT, validation and rate limiting, and is documented with Swagger.
+- **Frontend:** a React app with Redux Toolkit that uses this API.
 
-- **The Backend:** Operates as a headless service, focusing entirely on business logic, database transactions, user authentication, and data integrity.
-- **The Frontend:** Consumes the RESTful endpoints, concerning itself solely with UI state, data visualization, and providing a fluid user experience.
-
-This division mirrors enterprise-level development practices, allowing the frontend and backend to scale, deploy, and be version-controlled entirely independently.
+The two parts live in separate repositories.
